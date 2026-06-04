@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adiaha's English Adventure 🌟</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple:#7C3AED;--purple-light:#EDE9FE;--purple-mid:#A78BFA;
+  --pink:#EC4899;--pink-light:#FCE7F3;--pink-mid:#F9A8D4;
+  --teal:#0D9488;--teal-light:#CCFBF1;--teal-mid:#5EEAD4;
+  --amber:#D97706;--amber-light:#FEF3C7;--amber-mid:#FCD34D;
+  --coral:#EF4444;--coral-light:#FEE2E2;--coral-mid:#FCA5A5;
+  --blue:#2563EB;--blue-light:#DBEAFE;--blue-mid:#93C5FD;
+  --green:#059669;--green-light:#D1FAE5;--green-mid:#6EE7B7;
+  --orange:#EA580C;--orange-light:#FFEDD5;--orange-mid:#FDBA74;
+  --bg:#FEFCE8;--text:#1E1B4B;--white:#FFFFFF;
+  --shadow:0 4px 20px rgba(124,58,237,0.15);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+.hero{background:linear-gradient(135deg,#7C3AED 0%,#EC4899 50%,#F59E0B 100%);padding:3rem 1.5rem 4rem;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(2.5rem,8vw,4.5rem);color:white;text-shadow:3px 3px 0 rgba(0,0,0,0.2);line-height:1.1;position:relative;}
+.hero p{color:rgba(255,255,255,0.92);font-size:1.2rem;margin-top:1rem;font-weight:600;position:relative;}
+.star-row{font-size:2rem;margin-top:1rem;position:relative;}
+.toc{background:white;padding:1.5rem;display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center;border-bottom:3px solid var(--purple-light);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.08);}
+.toc a{padding:0.4rem 1rem;border-radius:999px;font-weight:700;font-size:0.85rem;text-decoration:none;transition:all 0.2s;white-space:nowrap;}
+.section{padding:3rem 1.5rem;max-width:900px;margin:0 auto;}
+.section-header{display:flex;align-items:center;gap:1rem;margin-bottom:2rem;}
+.section-emoji{font-size:3rem;}
+.section-title{font-family:'Fredoka One',cursive;font-size:2.2rem;}
+.section-badge{display:inline-block;font-size:0.75rem;font-weight:800;padding:0.3rem 0.8rem;border-radius:999px;text-transform:uppercase;letter-spacing:0.05em;vertical-align:middle;}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin:1.5rem 0;}
+.card{background:white;border-radius:1.2rem;padding:1.2rem 1rem;box-shadow:var(--shadow);border:2.5px solid transparent;transition:transform 0.2s;}
+.card:hover{transform:translateY(-3px);}
+.card h3{font-family:'Fredoka One',cursive;font-size:1.15rem;margin-bottom:0.4rem;}
+.card p{font-size:0.9rem;color:#4B5563;line-height:1.5;}
+.card .example{font-style:italic;font-weight:600;margin-top:0.5rem;font-size:0.88rem;}
+.rule-box{border-radius:1.2rem;padding:1.5rem;margin:1.2rem 0;border-left:6px solid;}
+.rule-box h3{font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:0.6rem;}
+.rule-box ul{margin-left:1.2rem;line-height:2;font-size:0.95rem;}
+.quiz-box{background:white;border-radius:1.5rem;padding:2rem;margin:2rem 0;box-shadow:0 8px 32px rgba(0,0,0,0.1);border:3px solid;}
+.quiz-box h2{font-family:'Fredoka One',cursive;font-size:1.8rem;margin-bottom:0.3rem;}
+.quiz-subtitle{font-size:0.9rem;color:#6B7280;margin-bottom:1.5rem;font-weight:600;}
+.q-block{margin-bottom:1.8rem;padding-bottom:1.8rem;border-bottom:2px dashed #E5E7EB;}
+.q-block:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.q-num{font-family:'Fredoka One',cursive;font-size:0.85rem;color:white;background:var(--purple);padding:0.2rem 0.7rem;border-radius:999px;display:inline-block;margin-bottom:0.5rem;}
+.q-text{font-weight:700;font-size:1rem;margin-bottom:0.8rem;line-height:1.5;}
+.choices{display:flex;flex-wrap:wrap;gap:0.6rem;}
+.choice-btn{padding:0.55rem 1.1rem;border-radius:1rem;border:2.5px solid #D1D5DB;background:white;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.92rem;transition:all 0.18s;}
+.choice-btn:hover{border-color:var(--purple);background:var(--purple-light);transform:scale(1.03);}
+.choice-btn.correct{background:#D1FAE5;border-color:#059669;color:#065F46;}
+.choice-btn.wrong{background:#FEE2E2;border-color:#EF4444;color:#7F1D1D;}
+.choice-btn.reveal{background:#D1FAE5;border-color:#059669;color:#065F46;opacity:0.7;}
+.choice-btn:disabled{cursor:default;}
+.feedback{display:none;padding:0.7rem 1rem;border-radius:0.8rem;margin-top:0.6rem;font-weight:700;font-size:0.92rem;}
+.feedback.show{display:block;}
+.feedback.ok{background:#D1FAE5;color:#065F46;}
+.feedback.no{background:#FEE2E2;color:#7F1D1D;}
+.tf-btn{padding:0.55rem 1.5rem;border-radius:1rem;border:2.5px solid #D1D5DB;background:white;cursor:pointer;font-weight:800;font-size:0.95rem;font-family:'Nunito',sans-serif;transition:all 0.18s;}
+.tf-btn:hover{transform:scale(1.05);}
+.match-container{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.match-col h4{font-family:'Fredoka One',cursive;font-size:1rem;margin-bottom:0.6rem;color:#6B7280;}
+.drag-item{padding:0.6rem 1rem;border-radius:0.8rem;border:2.5px solid #D1D5DB;background:white;cursor:grab;font-weight:700;font-size:0.9rem;margin-bottom:0.5rem;transition:all 0.15s;user-select:none;-webkit-user-select:none;}
+.drag-item:active{cursor:grabbing;opacity:0.7;transform:rotate(2deg) scale(1.05);}
+.drag-item.dragging{opacity:0.4;}
+.drop-zone{padding:0.6rem 1rem;border-radius:0.8rem;border:2.5px dashed #D1D5DB;min-height:46px;margin-bottom:0.5rem;display:flex;align-items:center;font-size:0.9rem;transition:all 0.15s;}
+.drop-zone.over{border-color:var(--purple);background:var(--purple-light);}
+.drop-zone.filled{border-style:solid;font-weight:700;}
+.drop-zone.match-correct{border-color:#059669;background:#D1FAE5;color:#065F46;}
+.drop-zone.match-wrong{border-color:#EF4444;background:#FEE2E2;color:#7F1D1D;}
+.drop-label{font-size:0.8rem;color:#9CA3AF;font-style:italic;}
+.score-display{text-align:center;padding:1.5rem;border-radius:1.2rem;margin-top:1.5rem;background:linear-gradient(135deg,#EDE9FE,#FCE7F3);display:none;}
+.score-display.show{display:block;}
+.score-num{font-family:'Fredoka One',cursive;font-size:3rem;color:var(--purple);}
+.score-msg{font-weight:700;font-size:1.1rem;color:#4C1D95;margin-top:0.3rem;}
+.submit-btn{display:block;margin:1.5rem auto 0;padding:0.9rem 2.5rem;background:linear-gradient(135deg,var(--purple),var(--pink));color:white;border:none;border-radius:999px;font-family:'Fredoka One',cursive;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 15px rgba(124,58,237,0.4);transition:transform 0.2s;}
+.submit-btn:hover{transform:scale(1.05);}
+.progress-bar-outer{background:#E9D5FF;border-radius:999px;height:14px;margin:0.8rem 0;overflow:hidden;}
+.progress-bar-inner{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--purple),var(--pink));transition:width 0.4s;}
+.sentence-demo{background:white;border-radius:1rem;padding:1.2rem 1.5rem;margin:1rem 0;font-size:1.05rem;line-height:2.2;border:2px solid #E5E7EB;}
+.pos-chip{display:inline-block;padding:0.25rem 0.7rem;border-radius:999px;font-size:0.82rem;font-weight:800;margin:0.2rem;}
+.fig-card{border-radius:1.4rem;padding:1.5rem;margin-bottom:1.2rem;display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:start;}
+.fig-icon{font-size:2.8rem;line-height:1;}
+.fig-name{font-family:'Fredoka One',cursive;font-size:1.5rem;margin-bottom:0.2rem;}
+.fig-def{font-size:0.95rem;color:#374151;line-height:1.6;}
+.fig-example{margin-top:0.7rem;padding:0.7rem 1rem;border-radius:0.8rem;background:rgba(255,255,255,0.7);font-style:italic;font-weight:700;font-size:0.92rem;}
+.fig-tip{display:inline-block;margin-top:0.5rem;font-size:0.82rem;font-weight:800;padding:0.2rem 0.7rem;border-radius:999px;background:rgba(255,255,255,0.5);}
+.monster-hero{background:linear-gradient(135deg,#1E1B4B,#4C1D95,#7C3AED);padding:3rem 1.5rem;text-align:center;}
+.monster-hero h2{font-family:'Fredoka One',cursive;font-size:clamp(2rem,7vw,3.5rem);color:white;}
+.monster-hero p{color:#C4B5FD;font-size:1.1rem;margin-top:0.5rem;font-weight:600;}
+.round-label{background:var(--purple-light);border-radius:1rem;padding:0.7rem 1.2rem;margin:1.5rem 0 1rem;font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--purple);}
+@keyframes pop{0%{transform:scale(0.5);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.celebrate{animation:pop 0.5s ease forwards;}
+@media(max-width:600px){.match-container{grid-template-columns:1fr;}.card-grid{grid-template-columns:1fr 1fr;}.choices{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🌟 Adiaha's English Adventure! 🌟</h1>
+  <p>Grammar · Punctuation · Figurative Language — Let's GO!</p>
+  <div class="star-row">⭐ ⭐ ⭐ ⭐ ⭐</div>
+</div>
+
+<nav class="toc">
+  <a href="#homophones" style="background:#EDE9FE;color:#4C1D95;">🎵 Homophones</a>
+  <a href="#sva" style="background:#CCFBF1;color:#0F766E;">✅ Subject-Verb</a>
+  <a href="#pos" style="background:#FEF3C7;color:#92400E;">🏷️ Parts of Speech</a>
+  <a href="#punctuation" style="background:#FCE7F3;color:#9D174D;">❗ Punctuation</a>
+  <a href="#figurative" style="background:#DBEAFE;color:#1E40AF;">🌈 Figurative Language</a>
+  <a href="#monster" style="background:linear-gradient(135deg,#7C3AED,#EC4899);color:white;">👾 MONSTER QUIZ</a>
+</nav>
+
+<!-- ===== HOMOPHONES ===== -->
+<div id="homophones" class="section">
+  <div class="section-header">
+    <div class="section-emoji">🎵</div>
+    <div>
+      <div class="section-title" style="color:var(--purple);">Homophones</div>
+      <div class="section-badge" style="background:var(--purple-light);color:var(--purple);">Same sound, different spelling &amp; meaning!</div>
+    </div>
+  </div>
+  <div class="rule-box" style="background:var(--purple-light);border-color:var(--purple);">
+    <h3 style="color:var(--purple);">🔑 The Big Rule</h3>
+    <p style="font-size:0.95rem;line-height:1.8;color:#4C1D95;">Homophones sound <strong>exactly the same</strong> when spoken but are <strong>spelled differently</strong> with <strong>different meanings</strong>. To pick the right one, think about the <em>meaning</em> needed in the sentence!</p>
+  </div>
+  <div class="card-grid">
+    <div class="card" style="border-color:var(--purple);">
+      <h3 style="color:var(--purple);">their / there / they're</h3>
+      <p><strong>their</strong> = belongs to them<br><strong>there</strong> = a place<br><strong>they're</strong> = they are</p>
+      <div class="example" style="color:var(--purple);"><em>They're</em> going to <em>their</em> house over <em>there</em>.</div>
+    </div>
+    <div class="card" style="border-color:var(--pink);">
+      <h3 style="color:var(--pink);">to / too / two</h3>
+      <p><strong>to</strong> = direction/infinitive<br><strong>too</strong> = also / excessive<br><strong>two</strong> = the number 2</p>
+      <div class="example" style="color:var(--pink);">The <em>two</em> dogs ran <em>to</em> the park <em>too</em>.</div>
+    </div>
+    <div class="card" style="border-color:var(--teal);">
+      <h3 style="color:var(--teal);">your / you're</h3>
+      <p><strong>your</strong> = belongs to you<br><strong>you're</strong> = you are</p>
+      <div class="example" style="color:var(--teal);"><em>You're</em> going to love <em>your</em> surprise!</div>
+    </div>
+    <div class="card" style="border-color:var(--amber);">
+      <h3 style="color:var(--amber);">its / it's</h3>
+      <p><strong>its</strong> = belongs to it<br><strong>it's</strong> = it is</p>
+      <div class="example" style="color:var(--amber);"><em>It's</em> wagging <em>its</em> tail.</div>
+    </div>
+    <div class="card" style="border-color:var(--coral);">
+      <h3 style="color:var(--coral);">hear / here</h3>
+      <p><strong>hear</strong> = to listen<br><strong>here</strong> = this place</p>
+      <div class="example" style="color:var(--coral);">Come <em>here</em> so I can <em>hear</em> you.</div>
+    </div>
+    <div class="card" style="border-color:var(--blue);">
+      <h3 style="color:var(--blue);">write / right / rite</h3>
+      <p><strong>write</strong> = to write<br><strong>right</strong> = correct/direction<br><strong>rite</strong> = ceremony</p>
+      <div class="example" style="color:var(--blue);"><em>Write</em> the <em>right</em> answer.</div>
+    </div>
+    <div class="card" style="border-color:var(--green);">
+      <h3 style="color:var(--green);">no / know</h3>
+      <p><strong>no</strong> = opposite of yes<br><strong>know</strong> = to be aware</p>
+      <div class="example" style="color:var(--green);">I <em>know</em> there is <em>no</em> easy way.</div>
+    </div>
+    <div class="card" style="border-color:var(--orange);">
+      <h3 style="color:var(--orange);">sea / see</h3>
+      <p><strong>sea</strong> = ocean<br><strong>see</strong> = to look</p>
+      <div class="example" style="color:var(--orange);">Can you <em>see</em> the <em>sea</em>?</div>
+    </div>
+  </div>
+  <div class="quiz-box" style="border-color:var(--purple);">
+    <h2 style="color:var(--purple);">🎮 Mini Quiz — Homophones!</h2>
+    <div class="quiz-subtitle">Pick the RIGHT word!</div>
+    <div class="q-block">
+      <div class="q-num">Q1</div>
+      <div class="q-text">The dog wagged _____ tail happily.</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="mcCheck(this,'its','hq1')">its</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','hq1')">it's</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','hq1')">its'</button>
+      </div>
+      <div class="feedback" id="hq1">"its" = belongs to it. "It's" = it is.</div>
+    </div>
+    <div class="q-block">
+      <div class="q-num">Q2</div>
+      <div class="q-text">_____ going to the party tonight!</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="mcCheck(this,'ok','hq2')">They're</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','hq2')">Their</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','hq2')">There</button>
+      </div>
+      <div class="feedback" id="hq2">"They're" = they are going to the party!</div>
+    </div>
+    <div class="q-block">
+      <div class="q-num">Q3</div>
+      <div class="q-text">TRUE or FALSE: "Your" and "you're" mean the same thing.</div>
+      <div class="choices">
+        <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="tfCheck(this,false,'hq3')">TRUE</button>
+        <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="tfCheck(this,true,'hq3')">FALSE</button>
+      </div>
+      <div class="feedback" id="hq3">FALSE! "Your" = belonging to you. "You're" = you are.</div>
+    </div>
+    <div class="q-block">
+      <div class="q-num">Q4</div>
+      <div class="q-text">I want _____ come _____, please!</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="mcCheck(this,'ok','hq4')">to / here</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','hq4')">too / hear</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','hq4')">to / hear</button>
+      </div>
+      <div class="feedback" id="hq4">"to" = towards + "here" = this place!</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SVA ===== -->
+<div id="sva" style="background:linear-gradient(180deg,#CCFBF1 0%,var(--bg) 100%);padding:1px 0;">
+<div class="section">
+  <div class="section-header">
+    <div class="section-emoji">✅</div>
+    <div>
+      <div class="section-title" style="color:var(--teal);">Subject-Verb Agreement</div>
+      <div class="section-badge" style="background:var(--teal-light);color:var(--teal);">Subject &amp; verb must MATCH in number!</div>
+    </div>
+  </div>
+  <div class="rule-box" style="background:var(--teal-light);border-color:var(--teal);">
+    <h3 style="color:var(--teal);">📜 The Golden Rules</h3>
+    <ul style="color:#0F766E;list-style:none;padding:0;">
+      <li style="padding:0.4rem 0;">🔸 <strong>Singular subject</strong> → singular verb (-s/-es): <em>She <strong>sings</strong>.</em></li>
+      <li style="padding:0.4rem 0;">🔸 <strong>Plural subject</strong> → plural verb (no -s): <em>They <strong>sing</strong>.</em></li>
+      <li style="padding:0.4rem 0;">🔸 <strong>"and" compound</strong> → plural: <em>Tom and Lisa <strong>are</strong> friends.</em></li>
+      <li style="padding:0.4rem 0;">🔸 <strong>"or/nor"</strong> → match nearer subject: <em>Neither the boys nor the girl <strong>is</strong> ready.</em></li>
+      <li style="padding:0.4rem 0;">🔸 <strong>Collective nouns</strong> (team, class) → singular: <em>The team <strong>wins</strong>.</em></li>
+    </ul>
+  </div>
+  <div class="quiz-box" style="border-color:var(--teal);">
+    <h2 style="color:var(--teal);">🎮 Mini Quiz — Subject-Verb!</h2>
+    <div class="quiz-subtitle">Choose the correct verb!</div>
+    <div class="q-block">
+      <div class="q-num">Q1</div>
+      <div class="q-text">The children _____ in the park every day.</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="mcCheck(this,'ok','sq1')">play</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','sq1')">plays</button>
+      </div>
+      <div class="feedback" id="sq1">"Children" is plural → "play" (no -s)!</div>
+    </div>
+    <div class="q-block">
+      <div class="q-num">Q2</div>
+      <div class="q-text">My mother and father _____ my greatest fans.</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="mcCheck(this,'ok','sq2')">are</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','sq2')">is</button>
+      </div>
+      <div class="feedback" id="sq2">Compound subject with "and" → plural verb "are"!</div>
+    </div>
+    <div class="q-block">
+      <div class="q-num">Q3</div>
+      <div class="q-text">TRUE or FALSE: "The team play well" is correct.</div>
+      <div class="choices">
+        <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="tfCheck(this,false,'sq3')">TRUE</button>
+        <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="tfCheck(this,true,'sq3')">FALSE</button>
+      </div>
+      <div class="feedback" id="sq3">FALSE! "The team plays well." Team = collective noun → singular verb.</div>
+    </div>
+    <div class="q-block">
+      <div class="q-num">Q4</div>
+      <div class="q-text">Neither the teacher nor the students _____ happy.</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="mcCheck(this,'ok','sq4')">are</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','sq4')">is</button>
+      </div>
+      <div class="feedback" id="sq4">With "neither/nor" match the closer subject — "students" (plural) → "are"!</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===== PARTS OF SPEECH ===== -->
+<div id="pos" class="section">
+  <div class="section-header">
+    <div class="section-emoji">🏷️</div>
+    <div>
+      <div class="section-title" style="color:var(--amber);">Parts of Speech</div>
+      <div class="section-badge" style="background:var(--amber-light);color:var(--amber);">Every word has a JOB!</div>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="card" style="border-color:var(--coral);"><h3 style="color:var(--coral);">🧱 Noun</h3><p>Person, place, thing, or idea</p><div class="example" style="color:var(--coral);">Adiaha, St. Kitts, pencil, love</div></div>
+    <div class="card" style="border-color:var(--blue);"><h3 style="color:var(--blue);">💃 Verb</h3><p>Action or state of being</p><div class="example" style="color:var(--blue);">run, sing, is, feel, become</div></div>
+    <div class="card" style="border-color:var(--teal);"><h3 style="color:var(--teal);">🌟 Adjective</h3><p>Describes a noun</p><div class="example" style="color:var(--teal);">bright, three, happy, tiny</div></div>
+    <div class="card" style="border-color:var(--purple);"><h3 style="color:var(--purple);">🚀 Adverb</h3><p>Describes a verb, adjective, or adverb</p><div class="example" style="color:var(--purple);">quickly, very, loudly, almost</div></div>
+    <div class="card" style="border-color:var(--pink);"><h3 style="color:var(--pink);">👤 Pronoun</h3><p>Replaces a noun</p><div class="example" style="color:var(--pink);">I, she, he, they, we, it, you</div></div>
+    <div class="card" style="border-color:var(--amber);"><h3 style="color:var(--amber);">📍 Preposition</h3><p>Shows relationship between words</p><div class="example" style="color:var(--amber);">in, on, at, under, before, with</div></div>
+    <div class="card" style="border-color:var(--green);"><h3 style="color:var(--green);">🔗 Conjunction</h3><p>Joins words or sentences</p><div class="example" style="color:var(--green);">and, but, or, so, because, yet</div></div>
+    <div class="card" style="border-color:var(--orange);"><h3 style="color:var(--orange);">📰 Article</h3><p>Introduces a noun</p><div class="example" style="color:var(--orange);"><strong>a</strong> (any), <strong>an</strong> (vowel), <strong>the</strong> (specific)</div></div>
+  </div>
+  <div class="sentence-demo" style="line-height:2.8;">
+    <span class="pos-chip" style="background:#FEE2E2;color:#7F1D1D;">The</span><small style="color:#9CA3AF">art</small>
+    &nbsp;<span class="pos-chip" style="background:#DBEAFE;color:#1E3A8A;">bright</span><small style="color:#9CA3AF">adj</small>
+    &nbsp;<span class="pos-chip" style="background:#FEE2E2;color:#7F1D1D;">girl</span><small style="color:#9CA3AF">noun</small>
+    &nbsp;<span class="pos-chip" style="background:#DBEAFE;color:#1E3A8A;">sang</span><small style="color:#9CA3AF">verb</small>
+    &nbsp;<span class="pos-chip" style="background:#EDE9FE;color:#4C1D95;">beautifully</span><small style="color:#9CA3AF">adv</small>
+    &nbsp;<span class="pos-chip" style="background:#D1FAE5;color:#065F46;">and</span><small style="color:#9CA3AF">conj</small>
+    &nbsp;<span class="pos-chip" style="background:#FEF3C7;color:#78350F;">she</span><small style="color:#9CA3AF">pron</small>
+    &nbsp;<span class="pos-chip" style="background:#DBEAFE;color:#1E3A8A;">danced</span><small style="color:#9CA3AF">verb</small>
+    &nbsp;<span class="pos-chip" style="background:#FFEDD5;color:#7C2D12;">on</span><small style="color:#9CA3AF">prep</small>
+    &nbsp;<span class="pos-chip" style="background:#FEE2E2;color:#7F1D1D;">stage</span><small style="color:#9CA3AF">noun</small>.
+  </div>
+  <div class="quiz-box" style="border-color:var(--amber);">
+    <h2 style="color:var(--amber);">🎮 Mini Quiz — Parts of Speech!</h2>
+    <div class="quiz-subtitle">Name that part of speech!</div>
+    <div class="q-block">
+      <div class="q-num">Q1</div>
+      <div class="q-text">In "She <strong>runs</strong> fast," the bold word is a ___.</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="mcCheck(this,'ok','pq1')">Verb</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','pq1')">Noun</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','pq1')">Adverb</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','pq1')">Adjective</button>
+      </div>
+      <div class="feedback" id="pq1">"Runs" is an action — VERB!</div>
+    </div>
+    <div class="q-block">
+      <div class="q-num">Q2</div>
+      <div class="q-text">In "The <strong>tiny</strong> kitten slept," "tiny" is ___.</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="mcCheck(this,'ok','pq2')">Adjective</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','pq2')">Adverb</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','pq2')">Noun</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','pq2')">Pronoun</button>
+      </div>
+      <div class="feedback" id="pq2">"Tiny" describes the noun (kitten) — ADJECTIVE!</div>
+    </div>
+    <div class="q-block">
+      <div class="q-num">Q3</div>
+      <div class="q-text">TRUE or FALSE: "Quickly" is an adjective.</div>
+      <div class="choices">
+        <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="tfCheck(this,false,'pq3')">TRUE</button>
+        <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="tfCheck(this,true,'pq3')">FALSE</button>
+      </div>
+      <div class="feedback" id="pq3">FALSE! "Quickly" tells HOW something is done — ADVERB!</div>
+    </div>
+    <div class="q-block">
+      <div class="q-num">Q4 — DRAG TO MATCH!</div>
+      <div class="q-text">Match each word to its part of speech:</div>
+      <div class="match-container" id="pos-match">
+        <div>
+          <h4>Words</h4>
+          <div class="drag-item" draggable="true" data-val="under" ondragstart="dragStart(event)">under</div>
+          <div class="drag-item" draggable="true" data-val="happiness" ondragstart="dragStart(event)">happiness</div>
+          <div class="drag-item" draggable="true" data-val="because" ondragstart="dragStart(event)">because</div>
+          <div class="drag-item" draggable="true" data-val="they" ondragstart="dragStart(event)">they</div>
+        </div>
+        <div>
+          <h4>Part of Speech</h4>
+          <div class="drop-zone" data-answer="happiness" ondragover="dragOver(event)" ondrop="dropIt(event,this,'pq4')" ondragleave="dragLeave(event)"><span class="drop-label">Noun</span></div>
+          <div class="drop-zone" data-answer="under" ondragover="dragOver(event)" ondrop="dropIt(event,this,'pq4')" ondragleave="dragLeave(event)"><span class="drop-label">Preposition</span></div>
+          <div class="drop-zone" data-answer="they" ondragover="dragOver(event)" ondrop="dropIt(event,this,'pq4')" ondragleave="dragLeave(event)"><span class="drop-label">Pronoun</span></div>
+          <div class="drop-zone" data-answer="because" ondragover="dragOver(event)" ondrop="dropIt(event,this,'pq4')" ondragleave="dragLeave(event)"><span class="drop-label">Conjunction</span></div>
+        </div>
+      </div>
+      <div class="feedback" id="pq4"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PUNCTUATION ===== -->
+<div id="punctuation" style="background:linear-gradient(180deg,#FCE7F3 0%,var(--bg) 100%);padding:1px 0;">
+<div class="section">
+  <div class="section-header">
+    <div class="section-emoji">❗</div>
+    <div>
+      <div class="section-title" style="color:var(--pink);">Punctuation</div>
+      <div class="section-badge" style="background:var(--pink-light);color:var(--pink);">Marks that give sentences feeling and meaning!</div>
+    </div>
+  </div>
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr));">
+    <div class="card" style="border-color:var(--pink);"><h3 style="color:var(--pink);">. Full Stop</h3><p>Ends a <strong>statement</strong> or <strong>command</strong>.</p><div class="example" style="color:var(--pink);">"I love to read<strong>.</strong>"</div></div>
+    <div class="card" style="border-color:var(--purple);"><h3 style="color:var(--purple);">, Comma</h3><p>Separates list items, joins clauses, after introductory phrases.</p><div class="example" style="color:var(--purple);">"I like mangoes<strong>,</strong> apples<strong>,</strong> and grapes."</div></div>
+    <div class="card" style="border-color:var(--blue);"><h3 style="color:var(--blue);">? Question Mark</h3><p>Ends a <strong>direct question</strong>.</p><div class="example" style="color:var(--blue);">"Where are you going<strong>?</strong>"</div></div>
+    <div class="card" style="border-color:var(--coral);"><h3 style="color:var(--coral);">! Exclamation Mark</h3><p>Shows <strong>strong emotion</strong> or <strong>emphasis</strong>.</p><div class="example" style="color:var(--coral);">"I won first place<strong>!</strong>"</div></div>
+    <div class="card" style="border-color:var(--teal);"><h3 style="color:var(--teal);">; Semicolon</h3><p>Links <strong>two related independent clauses</strong>.</p><div class="example" style="color:var(--teal);">"It was hot<strong>;</strong> we stayed inside."</div></div>
+  </div>
+  <div class="rule-box" style="background:#FCE7F3;border-color:var(--pink);">
+    <h3 style="color:var(--pink);">🌸 Comma — The 4 Big Uses</h3>
+    <ul style="color:#831843;">
+      <li><strong>Lists:</strong> I ate rice, peas, chicken, and salad.</li>
+      <li><strong>Before coordinating conjunctions:</strong> She studied hard, but she still felt nervous.</li>
+      <li><strong>After introductory phrases:</strong> After school, I went home.</li>
+      <li><strong>Around extra info (appositive):</strong> My teacher, Ms. Thomas, is kind.</li>
+    </ul>
+  </div>
+  <div class="quiz-box" style="border-color:var(--pink);">
+    <h2 style="color:var(--pink);">🎮 Mini Quiz — Punctuation!</h2>
+    <div class="quiz-subtitle">Fix those sentences!</div>
+    <div class="q-block">
+      <div class="q-num">Q1</div>
+      <div class="q-text">Which mark ends: "What is your favourite colour"</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="mcCheck(this,'ok','ptq1')">?</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','ptq1')">.</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','ptq1')">!</button>
+      </div>
+      <div class="feedback" id="ptq1">It's a question → question mark!</div>
+    </div>
+    <div class="q-block">
+      <div class="q-num">Q2</div>
+      <div class="q-text">Where do commas go? "She bought apples oranges and bananas."</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="mcCheck(this,'ok','ptq2')">apples, oranges, and bananas</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','ptq2')">She, bought apples oranges</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','ptq2')">No comma needed</button>
+      </div>
+      <div class="feedback" id="ptq2">Commas separate items in a list!</div>
+    </div>
+    <div class="q-block">
+      <div class="q-num">Q3</div>
+      <div class="q-text">TRUE or FALSE: A semicolon can join two related sentences.</div>
+      <div class="choices">
+        <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="tfCheck(this,true,'ptq3')">TRUE</button>
+        <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="tfCheck(this,false,'ptq3')">FALSE</button>
+      </div>
+      <div class="feedback" id="ptq3">TRUE! "She was tired; she went to sleep." Both sides are complete sentences!</div>
+    </div>
+    <div class="q-block">
+      <div class="q-num">Q4</div>
+      <div class="q-text">Which sentence uses punctuation CORRECTLY?</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="mcCheck(this,'ok','ptq4')">After lunch, we played football.</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','ptq4')">After, lunch we played football.</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','ptq4')">After lunch we played, football.</button>
+      </div>
+      <div class="feedback" id="ptq4">Comma after the introductory phrase "After lunch"!</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===== FIGURATIVE LANGUAGE ===== -->
+<div id="figurative" class="section">
+  <div class="section-header">
+    <div class="section-emoji">🌈</div>
+    <div>
+      <div class="section-title" style="color:var(--blue);">Figurative Language</div>
+      <div class="section-badge" style="background:var(--blue-light);color:var(--blue);">Paint pictures with WORDS!</div>
+    </div>
+  </div>
+  <div class="fig-card" style="background:linear-gradient(135deg,#EDE9FE,#DBEAFE);">
+    <div class="fig-icon">🔮</div>
+    <div>
+      <div class="fig-name" style="color:#4C1D95;">Metaphor</div>
+      <div class="fig-def">Says something <strong>IS</strong> something else — directly, no "like" or "as".</div>
+      <div class="fig-example">"Life is a rollercoaster." · "The classroom was a zoo."</div>
+      <div class="fig-tip" style="color:#4C1D95;">💡 NO "like" or "as" — it just IS!</div>
+    </div>
+  </div>
+  <div class="fig-card" style="background:linear-gradient(135deg,#CCFBF1,#D1FAE5);">
+    <div class="fig-icon">🌿</div>
+    <div>
+      <div class="fig-name" style="color:#0F766E;">Simile</div>
+      <div class="fig-def">Compares two things using <strong>"like"</strong> or <strong>"as"</strong>.</div>
+      <div class="fig-example">"She runs <strong>like</strong> the wind." · "He is <strong>as</strong> brave <strong>as</strong> a lion."</div>
+      <div class="fig-tip" style="color:#0F766E;">💡 Spot the words "like" or "as"!</div>
+    </div>
+  </div>
+  <div class="fig-card" style="background:linear-gradient(135deg,#FCE7F3,#FFEDD5);">
+    <div class="fig-icon">🌺</div>
+    <div>
+      <div class="fig-name" style="color:#9D174D;">Personification</div>
+      <div class="fig-def">Gives <strong>human qualities</strong> to non-human things.</div>
+      <div class="fig-example">"The wind <strong>whispered</strong>." · "The sun <strong>smiled</strong> down on us."</div>
+      <div class="fig-tip" style="color:#9D174D;">💡 What human action is a non-human thing doing?</div>
+    </div>
+  </div>
+  <div class="fig-card" style="background:linear-gradient(135deg,#FEF3C7,#FFEDD5);">
+    <div class="fig-icon">🎺</div>
+    <div>
+      <div class="fig-name" style="color:#92400E;">Alliteration</div>
+      <div class="fig-def">Repetition of the <strong>same starting sound</strong> in nearby words.</div>
+      <div class="fig-example">"<strong>S</strong>ally <strong>s</strong>old <strong>s</strong>eashells." · "<strong>B</strong>ig <strong>b</strong>rave <strong>b</strong>oys <strong>b</strong>ounced <strong>b</strong>alls."</div>
+      <div class="fig-tip" style="color:#92400E;">💡 Same SOUND at the start — not just same letter!</div>
+    </div>
+  </div>
+  <div class="fig-card" style="background:linear-gradient(135deg,#D1FAE5,#CCFBF1);">
+    <div class="fig-icon">😄</div>
+    <div>
+      <div class="fig-name" style="color:#065F46;">Pun</div>
+      <div class="fig-def">A <strong>play on words</strong> — exploits a word's double meaning for humour.</div>
+      <div class="fig-example">"I used to hate maths, but it started to <strong>add</strong> up."</div>
+      <div class="fig-tip" style="color:#065F46;">💡 Double meaning — two things at once!</div>
+    </div>
+  </div>
+  <div class="fig-card" style="background:linear-gradient(135deg,#EDE9FE,#FCE7F3);">
+    <div class="fig-icon">📢</div>
+    <div>
+      <div class="fig-name" style="color:#6D28D9;">Hyperbole</div>
+      <div class="fig-def">Extreme <strong>exaggeration</strong> to emphasize — NOT meant literally!</div>
+      <div class="fig-example">"I've told you a <strong>million</strong> times!" · "I'm so hungry I could eat a horse."</div>
+      <div class="fig-tip" style="color:#6D28D9;">💡 Way over the top on purpose!</div>
+    </div>
+  </div>
+  <div class="fig-card" style="background:linear-gradient(135deg,#DBEAFE,#EDE9FE);">
+    <div class="fig-icon">💥</div>
+    <div>
+      <div class="fig-name" style="color:#1E40AF;">Onomatopoeia</div>
+      <div class="fig-def">Words that <strong>sound like</strong> what they describe.</div>
+      <div class="fig-example">"The bees <strong>buzzed</strong>." · "The bacon <strong>sizzled</strong>." · "<strong>Crash! Bang!</strong>"</div>
+      <div class="fig-tip" style="color:#1E40AF;">💡 The word SOUNDS like what it describes!</div>
+    </div>
+  </div>
+  <div class="quiz-box" style="border-color:var(--blue);">
+    <h2 style="color:var(--blue);">🎮 Mini Quiz — Figurative Language!</h2>
+    <div class="quiz-subtitle">Name that technique!</div>
+    <div class="q-block">
+      <div class="q-num">Q1</div>
+      <div class="q-text">"The thunder <strong>roared</strong> angrily across the sky." — What technique?</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="mcCheck(this,'ok','fq1')">Personification</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','fq1')">Simile</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','fq1')">Hyperbole</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','fq1')">Alliteration</button>
+      </div>
+      <div class="feedback" id="fq1">Thunder "roared angrily" — human emotion/action given to nature = PERSONIFICATION!</div>
+    </div>
+    <div class="q-block">
+      <div class="q-num">Q2</div>
+      <div class="q-text">"She is <strong>as</strong> fast <strong>as</strong> a cheetah." — This is a ___.</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="mcCheck(this,'ok','fq2')">Simile</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','fq2')">Metaphor</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','fq2')">Pun</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','fq2')">Hyperbole</button>
+      </div>
+      <div class="feedback" id="fq2">"as fast as" uses "as" → SIMILE!</div>
+    </div>
+    <div class="q-block">
+      <div class="q-num">Q3</div>
+      <div class="q-text">"The bees <strong>buzzed</strong> busily beside the bushes." — TWO techniques. Which?</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="mcCheck(this,'ok','fq3')">Alliteration + Onomatopoeia</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','fq3')">Simile + Metaphor</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','fq3')">Personification + Hyperbole</button>
+      </div>
+      <div class="feedback" id="fq3">"buzzed" = ONOMATOPOEIA + b-b-b-b-b starting sounds = ALLITERATION!</div>
+    </div>
+    <div class="q-block">
+      <div class="q-num">Q4</div>
+      <div class="q-text">"I've been waiting <strong>forever</strong>!" — This is best described as ___.</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="mcCheck(this,'ok','fq4')">Hyperbole</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','fq4')">Alliteration</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','fq4')">Metaphor</button>
+        <button class="choice-btn" onclick="mcCheck(this,'wrong','fq4')">Pun</button>
+      </div>
+      <div class="feedback" id="fq4">"forever" is an exaggeration — HYPERBOLE!</div>
+    </div>
+    <div class="q-block">
+      <div class="q-num">Q5 — DRAG TO MATCH!</div>
+      <div class="q-text">Match each example to the correct technique:</div>
+      <div class="match-container" id="fig-match">
+        <div>
+          <h4>Examples</h4>
+          <div class="drag-item" draggable="true" data-val="metaphor" ondragstart="dragStart(event)">"Life is a journey."</div>
+          <div class="drag-item" draggable="true" data-val="onomatopoeia" ondragstart="dragStart(event)">"The clock ticked."</div>
+          <div class="drag-item" draggable="true" data-val="pun" ondragstart="dragStart(event)">"I'm on a seafood diet — I see food and eat it!"</div>
+          <div class="drag-item" draggable="true" data-val="alliteration" ondragstart="dragStart(event)">"Big brave bears bounce."</div>
+        </div>
+        <div>
+          <h4>Technique</h4>
+          <div class="drop-zone" data-answer="metaphor" ondragover="dragOver(event)" ondrop="dropIt(event,this,'fq5')" ondragleave="dragLeave(event)"><span class="drop-label">Metaphor</span></div>
+          <div class="drop-zone" data-answer="onomatopoeia" ondragover="dragOver(event)" ondrop="dropIt(event,this,'fq5')" ondragleave="dragLeave(event)"><span class="drop-label">Onomatopoeia</span></div>
+          <div class="drop-zone" data-answer="pun" ondragover="dragOver(event)" ondrop="dropIt(event,this,'fq5')" ondragleave="dragLeave(event)"><span class="drop-label">Pun</span></div>
+          <div class="drop-zone" data-answer="alliteration" ondragover="dragOver(event)" ondrop="dropIt(event,this,'fq5')" ondragleave="dragLeave(event)"><span class="drop-label">Alliteration</span></div>
+        </div>
+      </div>
+      <div class="feedback" id="fq5"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MONSTER QUIZ ===== -->
+<div id="monster">
+  <div class="monster-hero">
+    <div style="font-size:4rem;">👾</div>
+    <h2>THE MONSTER QUIZ!</h2>
+    <p>50 Questions · All Topics · No Mercy! 🔥💪</p>
+  </div>
+  <div class="section">
+    <div id="mq-container">
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="mq-progress" style="width:0%"></div></div>
+      <div id="mq-score-line" style="text-align:right;font-weight:700;color:#6B7280;font-size:0.9rem;margin-bottom:1.5rem;">0 of 50 answered</div>
+      <div id="mq-questions">
+
+        <!-- ══ ROUND 1: HOMOPHONES Q1–Q10 ══ -->
+        <div class="round-label">🎵 Round 1 — Homophones (Q1–Q10)</div>
+
+        <div class="q-block" id="mq1">
+          <div class="q-num">Q1</div>
+          <div class="q-text">"_____ going to be late for school!" — Which word fits?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,1,'They\'re')">They're</button>
+            <button class="choice-btn" onclick="mqCheck(this,1,'x')">Their</button>
+            <button class="choice-btn" onclick="mqCheck(this,1,'x')">There</button>
+          </div>
+          <div class="feedback" id="mfb1">"They're" = they are going to be late!</div>
+        </div>
+
+        <div class="q-block" id="mq2">
+          <div class="q-num">Q2</div>
+          <div class="q-text">She left _____ backpack at home.</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,2,'her')">her</button>
+            <button class="choice-btn" onclick="mqCheck(this,2,'x')">here</button>
+            <button class="choice-btn" onclick="mqCheck(this,2,'x')">hear</button>
+          </div>
+          <div class="feedback" id="mfb2">"her" = belonging to her (not a homophone trick, but a common confusion!)</div>
+        </div>
+
+        <div class="q-block" id="mq3">
+          <div class="q-num">Q3</div>
+          <div class="q-text">TRUE or FALSE: "Sea" and "see" are homophones.</div>
+          <div class="choices">
+            <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="mqTF(this,3,true)">TRUE</button>
+            <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="mqTF(this,3,false)">FALSE</button>
+          </div>
+          <div class="feedback" id="mfb3">TRUE — both sound like "see" but sea = ocean and see = to look!</div>
+        </div>
+
+        <div class="q-block" id="mq4">
+          <div class="q-num">Q4</div>
+          <div class="q-text">I _____ the answer — it's right _____ on the page!</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,4,'know / there')">know / there</button>
+            <button class="choice-btn" onclick="mqCheck(this,4,'x')">no / their</button>
+            <button class="choice-btn" onclick="mqCheck(this,4,'x')">know / their</button>
+          </div>
+          <div class="feedback" id="mfb4">"know" = to be aware + "there" = a place!</div>
+        </div>
+
+        <div class="q-block" id="mq5">
+          <div class="q-num">Q5</div>
+          <div class="q-text">Which sentence uses "it's" CORRECTLY?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,5,'It\'s raining outside.')">It's raining outside.</button>
+            <button class="choice-btn" onclick="mqCheck(this,5,'x')">The dog hurt it's paw.</button>
+            <button class="choice-btn" onclick="mqCheck(this,5,'x')">Its my favourite song.</button>
+          </div>
+          <div class="feedback" id="mfb5">"It's raining" = "It is raining" — the apostrophe shows the contraction!</div>
+        </div>
+
+        <div class="q-block" id="mq6">
+          <div class="q-num">Q6</div>
+          <div class="q-text">TRUE or FALSE: "Two", "to", and "too" all sound different.</div>
+          <div class="choices">
+            <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="mqTF(this,6,false)">TRUE</button>
+            <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="mqTF(this,6,true)">FALSE</button>
+          </div>
+          <div class="feedback" id="mfb6">FALSE — they all sound like "too"! Classic homophones!</div>
+        </div>
+
+        <div class="q-block" id="mq7">
+          <div class="q-num">Q7</div>
+          <div class="q-text">"Please come over _____ and sit _____ me." — Fill in the blanks.</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,7,'here / near')">here / near</button>
+            <button class="choice-btn" onclick="mqCheck(this,7,'x')">hear / near</button>
+            <button class="choice-btn" onclick="mqCheck(this,7,'x')">here / knew</button>
+          </div>
+          <div class="feedback" id="mfb7">"here" = this place, "near" = close to — both make sense in context!</div>
+        </div>
+
+        <div class="q-block" id="mq8">
+          <div class="q-num">Q8</div>
+          <div class="q-text">Which word means "belonging to you"?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,8,'your')">your</button>
+            <button class="choice-btn" onclick="mqCheck(this,8,'x')">you're</button>
+            <button class="choice-btn" onclick="mqCheck(this,8,'x')">yore</button>
+          </div>
+          <div class="feedback" id="mfb8">"your" = belonging to you! "You're" = you are. "Yore" = olden times!</div>
+        </div>
+
+        <div class="q-block" id="mq9">
+          <div class="q-num">Q9</div>
+          <div class="q-text">TRUE or FALSE: "No" and "know" are homophones.</div>
+          <div class="choices">
+            <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="mqTF(this,9,true)">TRUE</button>
+            <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="mqTF(this,9,false)">FALSE</button>
+          </div>
+          <div class="feedback" id="mfb9">TRUE — both sound like "no" but mean very different things!</div>
+        </div>
+
+        <div class="q-block" id="mq10">
+          <div class="q-num">Q10</div>
+          <div class="q-text">"She could _____ the waves crashing from _____ she stood." Which pair fits?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,10,'hear / where')">hear / where</button>
+            <button class="choice-btn" onclick="mqCheck(this,10,'x')">here / wear</button>
+            <button class="choice-btn" onclick="mqCheck(this,10,'x')">hear / wear</button>
+          </div>
+          <div class="feedback" id="mfb10">"hear" = to listen + "where" = a place she stood!</div>
+        </div>
+
+        <!-- ══ ROUND 2: SUBJECT-VERB AGREEMENT Q11–Q20 ══ -->
+        <div class="round-label">✅ Round 2 — Subject-Verb Agreement (Q11–Q20)</div>
+
+        <div class="q-block" id="mq11">
+          <div class="q-num">Q11</div>
+          <div class="q-text">The flock of birds _____ south every winter.</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,11,'flies')">flies</button>
+            <button class="choice-btn" onclick="mqCheck(this,11,'x')">fly</button>
+            <button class="choice-btn" onclick="mqCheck(this,11,'x')">flyed</button>
+          </div>
+          <div class="feedback" id="mfb11">"Flock" is the singular subject (not "birds") → "flies"!</div>
+        </div>
+
+        <div class="q-block" id="mq12">
+          <div class="q-num">Q12</div>
+          <div class="q-text">TRUE or FALSE: "The boys and girls plays football" is correct.</div>
+          <div class="choices">
+            <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="mqTF(this,12,false)">TRUE</button>
+            <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="mqTF(this,12,true)">FALSE</button>
+          </div>
+          <div class="feedback" id="mfb12">FALSE! "Boys and girls" = plural → "play" (no s)!</div>
+        </div>
+
+        <div class="q-block" id="mq13">
+          <div class="q-num">Q13</div>
+          <div class="q-text">Each of the students _____ a laptop.</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,13,'has')">has</button>
+            <button class="choice-btn" onclick="mqCheck(this,13,'x')">have</button>
+          </div>
+          <div class="feedback" id="mfb13">"Each" is always singular → "has"! (Even though students is plural, the subject is "Each")</div>
+        </div>
+
+        <div class="q-block" id="mq14">
+          <div class="q-num">Q14</div>
+          <div class="q-text">Neither the captain nor the players _____ ready to give up.</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,14,'were')">were</button>
+            <button class="choice-btn" onclick="mqCheck(this,14,'x')">was</button>
+          </div>
+          <div class="feedback" id="mfb14">With neither/nor, match the CLOSER subject — "players" (plural) → "were"!</div>
+        </div>
+
+        <div class="q-block" id="mq15">
+          <div class="q-num">Q15</div>
+          <div class="q-text">TRUE or FALSE: "The class are noisy today" is grammatically correct.</div>
+          <div class="choices">
+            <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="mqTF(this,15,false)">TRUE</button>
+            <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="mqTF(this,15,true)">FALSE</button>
+          </div>
+          <div class="feedback" id="mfb15">FALSE! "The class IS noisy" — class is a collective noun (singular verb)!</div>
+        </div>
+
+        <div class="q-block" id="mq16">
+          <div class="q-num">Q16</div>
+          <div class="q-text">Everybody in the school _____ excited about the concert.</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,16,'is')">is</button>
+            <button class="choice-btn" onclick="mqCheck(this,16,'x')">are</button>
+          </div>
+          <div class="feedback" id="mfb16">"Everybody" = singular (like everyone, someone, nobody) → "is"!</div>
+        </div>
+
+        <div class="q-block" id="mq17">
+          <div class="q-num">Q17</div>
+          <div class="q-text">The news _____ shocking this morning.</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,17,'was')">was</button>
+            <button class="choice-btn" onclick="mqCheck(this,17,'x')">were</button>
+          </div>
+          <div class="feedback" id="mfb17">"News" ends in 's' but it's singular! → "was"</div>
+        </div>
+
+        <div class="q-block" id="mq18">
+          <div class="q-num">Q18</div>
+          <div class="q-text">TRUE or FALSE: "One of the students are absent" is correct.</div>
+          <div class="choices">
+            <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="mqTF(this,18,false)">TRUE</button>
+            <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="mqTF(this,18,true)">FALSE</button>
+          </div>
+          <div class="feedback" id="mfb18">FALSE! "One" is the subject (singular) → "One of the students IS absent"!</div>
+        </div>
+
+        <div class="q-block" id="mq19">
+          <div class="q-num">Q19</div>
+          <div class="q-text">My dog and my cat _____ great friends.</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,19,'are')">are</button>
+            <button class="choice-btn" onclick="mqCheck(this,19,'x')">is</button>
+          </div>
+          <div class="feedback" id="mfb19">Two subjects joined by "and" = compound/plural → "are"!</div>
+        </div>
+
+        <div class="q-block" id="mq20">
+          <div class="q-num">Q20</div>
+          <div class="q-text">Five dollars _____ a lot to pay for a mango! (Amount as a single quantity)</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,20,'is')">is</button>
+            <button class="choice-btn" onclick="mqCheck(this,20,'x')">are</button>
+          </div>
+          <div class="feedback" id="mfb20">When a sum of money is treated as one unit, use a singular verb!</div>
+        </div>
+
+        <!-- ══ ROUND 3: PARTS OF SPEECH Q21–Q30 ══ -->
+        <div class="round-label">🏷️ Round 3 — Parts of Speech (Q21–Q30)</div>
+
+        <div class="q-block" id="mq21">
+          <div class="q-num">Q21</div>
+          <div class="q-text">"The happy dog ran quickly." — How many ADVERBS?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,21,'1')">1</button>
+            <button class="choice-btn" onclick="mqCheck(this,21,'x')">2</button>
+            <button class="choice-btn" onclick="mqCheck(this,21,'x')">0</button>
+          </div>
+          <div class="feedback" id="mfb21">Only "quickly" is an adverb. "Happy" describes the dog = adjective!</div>
+        </div>
+
+        <div class="q-block" id="mq22">
+          <div class="q-num">Q22</div>
+          <div class="q-text">What part of speech is "but" in: "She tried but failed."?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,22,'Conjunction')">Conjunction</button>
+            <button class="choice-btn" onclick="mqCheck(this,22,'x')">Preposition</button>
+            <button class="choice-btn" onclick="mqCheck(this,22,'x')">Article</button>
+            <button class="choice-btn" onclick="mqCheck(this,22,'x')">Pronoun</button>
+          </div>
+          <div class="feedback" id="mfb22">"But" joins two clauses — CONJUNCTION!</div>
+        </div>
+
+        <div class="q-block" id="mq23">
+          <div class="q-num">Q23</div>
+          <div class="q-text">TRUE or FALSE: In "An apple a day," the word "an" is an article.</div>
+          <div class="choices">
+            <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="mqTF(this,23,true)">TRUE</button>
+            <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="mqTF(this,23,false)">FALSE</button>
+          </div>
+          <div class="feedback" id="mfb23">TRUE! "An" is the article used before words starting with a vowel sound!</div>
+        </div>
+
+        <div class="q-block" id="mq24">
+          <div class="q-num">Q24</div>
+          <div class="q-text">In "She put the book <strong>on</strong> the table," "on" is a ___.</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,24,'Preposition')">Preposition</button>
+            <button class="choice-btn" onclick="mqCheck(this,24,'x')">Verb</button>
+            <button class="choice-btn" onclick="mqCheck(this,24,'x')">Adjective</button>
+          </div>
+          <div class="feedback" id="mfb24">"On" shows the relationship between book and table — PREPOSITION!</div>
+        </div>
+
+        <div class="q-block" id="mq25">
+          <div class="q-num">Q25</div>
+          <div class="q-text">Which word in this sentence is a PRONOUN? "Adiaha told <u>her</u> about the show."</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,25,'her')">her</button>
+            <button class="choice-btn" onclick="mqCheck(this,25,'x')">Adiaha</button>
+            <button class="choice-btn" onclick="mqCheck(this,25,'x')">show</button>
+          </div>
+          <div class="feedback" id="mfb25">"her" replaces a noun (someone's name) — PRONOUN!</div>
+        </div>
+
+        <div class="q-block" id="mq26">
+          <div class="q-num">Q26</div>
+          <div class="q-text">TRUE or FALSE: Adverbs can ONLY describe verbs.</div>
+          <div class="choices">
+            <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="mqTF(this,26,false)">TRUE</button>
+            <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="mqTF(this,26,true)">FALSE</button>
+          </div>
+          <div class="feedback" id="mfb26">FALSE! Adverbs describe verbs, adjectives, AND other adverbs. E.g. "very happy" — "very" describes the adjective "happy"!</div>
+        </div>
+
+        <div class="q-block" id="mq27">
+          <div class="q-num">Q27</div>
+          <div class="q-text">Identify the part of speech: "She walked <u>slowly</u> down the hall."</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,27,'Adverb')">Adverb</button>
+            <button class="choice-btn" onclick="mqCheck(this,27,'x')">Adjective</button>
+            <button class="choice-btn" onclick="mqCheck(this,27,'x')">Noun</button>
+          </div>
+          <div class="feedback" id="mfb27">"Slowly" describes HOW she walked — ADVERB!</div>
+        </div>
+
+        <div class="q-block" id="mq28">
+          <div class="q-num">Q28</div>
+          <div class="q-text">Which sentence uses "a" correctly?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,28,'She ate a mango.')">She ate a mango.</button>
+            <button class="choice-btn" onclick="mqCheck(this,28,'x')">She ate a orange.</button>
+            <button class="choice-btn" onclick="mqCheck(this,28,'x')">She ate a apple.</button>
+          </div>
+          <div class="feedback" id="mfb28">"a mango" is correct — use "a" before consonant sounds, "an" before vowel sounds (orange, apple)!</div>
+        </div>
+
+        <div class="q-block" id="mq29">
+          <div class="q-num">Q29</div>
+          <div class="q-text">TRUE or FALSE: "Love", "freedom", and "happiness" are abstract nouns.</div>
+          <div class="choices">
+            <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="mqTF(this,29,true)">TRUE</button>
+            <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="mqTF(this,29,false)">FALSE</button>
+          </div>
+          <div class="feedback" id="mfb29">TRUE! Abstract nouns are things you can feel or think about but can't physically touch!</div>
+        </div>
+
+        <div class="q-block" id="mq30">
+          <div class="q-num">Q30 — DRAG TO MATCH!</div>
+          <div class="q-text">Match each word to its correct part of speech:</div>
+          <div class="match-container" id="mq30-match">
+            <div>
+              <h4>Words</h4>
+              <div class="drag-item" draggable="true" data-val="beautifully" ondragstart="dragStart(event)">beautifully</div>
+              <div class="drag-item" draggable="true" data-val="justice" ondragstart="dragStart(event)">justice</div>
+              <div class="drag-item" draggable="true" data-val="although" ondragstart="dragStart(event)">although</div>
+              <div class="drag-item" draggable="true" data-val="we" ondragstart="dragStart(event)">we</div>
+            </div>
+            <div>
+              <h4>Part of Speech</h4>
+              <div class="drop-zone" data-answer="beautifully" ondragover="dragOver(event)" ondrop="dropIt(event,this,'mq30fb')" ondragleave="dragLeave(event)"><span class="drop-label">Adverb</span></div>
+              <div class="drop-zone" data-answer="justice" ondragover="dragOver(event)" ondrop="dropIt(event,this,'mq30fb')" ondragleave="dragLeave(event)"><span class="drop-label">Noun</span></div>
+              <div class="drop-zone" data-answer="although" ondragover="dragOver(event)" ondrop="dropIt(event,this,'mq30fb')" ondragleave="dragLeave(event)"><span class="drop-label">Conjunction</span></div>
+              <div class="drop-zone" data-answer="we" ondragover="dragOver(event)" ondrop="dropIt(event,this,'mq30fb')" ondragleave="dragLeave(event)"><span class="drop-label">Pronoun</span></div>
+            </div>
+          </div>
+          <div class="feedback" id="mq30fb"></div>
+        </div>
+
+        <!-- ══ ROUND 4: PUNCTUATION Q31–Q40 ══ -->
+        <div class="round-label">❗ Round 4 — Punctuation (Q31–Q40)</div>
+
+        <div class="q-block" id="mq31">
+          <div class="q-num">Q31</div>
+          <div class="q-text">Which of these uses a semicolon CORRECTLY?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,31,'It was raining; we stayed inside.')">It was raining; we stayed inside.</button>
+            <button class="choice-btn" onclick="mqCheck(this,31,'x')">She likes; apples and oranges.</button>
+            <button class="choice-btn" onclick="mqCheck(this,31,'x')">I went; to the store yesterday.</button>
+          </div>
+          <div class="feedback" id="mfb31">A semicolon links two COMPLETE related sentences!</div>
+        </div>
+
+        <div class="q-block" id="mq32">
+          <div class="q-num">Q32</div>
+          <div class="q-text">TRUE or FALSE: "After school I went home." needs a comma.</div>
+          <div class="choices">
+            <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="mqTF(this,32,true)">TRUE</button>
+            <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="mqTF(this,32,false)">FALSE</button>
+          </div>
+          <div class="feedback" id="mfb32">TRUE! "After school," — comma after introductory phrase!</div>
+        </div>
+
+        <div class="q-block" id="mq33">
+          <div class="q-num">Q33</div>
+          <div class="q-text">Which sentence is correctly punctuated?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,33,'My teacher, Ms. Brown, is very kind.')">My teacher, Ms. Brown, is very kind.</button>
+            <button class="choice-btn" onclick="mqCheck(this,33,'x')">My teacher Ms. Brown is, very kind.</button>
+            <button class="choice-btn" onclick="mqCheck(this,33,'x')">My, teacher Ms. Brown is very kind.</button>
+          </div>
+          <div class="feedback" id="mfb33">Commas around the appositive (extra info): "Ms. Brown" explains who the teacher is!</div>
+        </div>
+
+        <div class="q-block" id="mq34">
+          <div class="q-num">Q34</div>
+          <div class="q-text">What punctuation ends "Watch out for that car"?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,34,'!')">!</button>
+            <button class="choice-btn" onclick="mqCheck(this,34,'x')">.</button>
+            <button class="choice-btn" onclick="mqCheck(this,34,'x')">?</button>
+          </div>
+          <div class="feedback" id="mfb34">It's a warning with strong emotion — exclamation mark!</div>
+        </div>
+
+        <div class="q-block" id="mq35">
+          <div class="q-num">Q35</div>
+          <div class="q-text">TRUE or FALSE: "She ran quickly, and she won the race." is correctly punctuated.</div>
+          <div class="choices">
+            <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="mqTF(this,35,true)">TRUE</button>
+            <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="mqTF(this,35,false)">FALSE</button>
+          </div>
+          <div class="feedback" id="mfb35">TRUE! Comma before the coordinating conjunction "and" joining two clauses!</div>
+        </div>
+
+        <div class="q-block" id="mq36">
+          <div class="q-num">Q36</div>
+          <div class="q-text">Which sentence has the comma in the WRONG place?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,36,'I went to the, store.')">I went to the, store.</button>
+            <button class="choice-btn" onclick="mqCheck(this,36,'x')">I bought bread, milk, and eggs.</button>
+            <button class="choice-btn" onclick="mqCheck(this,36,'x')">Before leaving, close the door.</button>
+          </div>
+          <div class="feedback" id="mfb36">"I went to the, store" — that comma makes zero sense there!</div>
+        </div>
+
+        <div class="q-block" id="mq37">
+          <div class="q-num">Q37</div>
+          <div class="q-text">TRUE or FALSE: A full stop is used at the end of a question.</div>
+          <div class="choices">
+            <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="mqTF(this,37,false)">TRUE</button>
+            <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="mqTF(this,37,true)">FALSE</button>
+          </div>
+          <div class="feedback" id="mfb37">FALSE! Questions end with a question mark (?), not a full stop!</div>
+        </div>
+
+        <div class="q-block" id="mq38">
+          <div class="q-num">Q38</div>
+          <div class="q-text">Correct the punctuation: "I like maths english and science"</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,38,'I like maths, English, and science.')">I like maths, English, and science.</button>
+            <button class="choice-btn" onclick="mqCheck(this,38,'x')">I like maths, English and, science.</button>
+            <button class="choice-btn" onclick="mqCheck(this,38,'x')">I like, maths English and science.</button>
+          </div>
+          <div class="feedback" id="mfb38">Commas after each item in a list, plus full stop at end! Also "English" = proper noun, always capitalised!</div>
+        </div>
+
+        <div class="q-block" id="mq39">
+          <div class="q-num">Q39</div>
+          <div class="q-text">Which option BEST explains when to use a semicolon?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,39,'To join two complete related sentences.')">To join two complete related sentences.</button>
+            <button class="choice-btn" onclick="mqCheck(this,39,'x')">To separate items in a short list.</button>
+            <button class="choice-btn" onclick="mqCheck(this,39,'x')">To end a strong emotional statement.</button>
+          </div>
+          <div class="feedback" id="mfb39">Semicolon = two full sentences that are closely related in meaning!</div>
+        </div>
+
+        <div class="q-block" id="mq40">
+          <div class="q-num">Q40</div>
+          <div class="q-text">TRUE or FALSE: "Help!" uses an exclamation mark correctly.</div>
+          <div class="choices">
+            <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="mqTF(this,40,true)">TRUE</button>
+            <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="mqTF(this,40,false)">FALSE</button>
+          </div>
+          <div class="feedback" id="mfb40">TRUE! A single-word exclamation showing urgency or emotion — perfect use!</div>
+        </div>
+
+        <!-- ══ ROUND 5: FIGURATIVE LANGUAGE Q41–Q50 ══ -->
+        <div class="round-label">🌈 Round 5 — Figurative Language (Q41–Q50) 🔥</div>
+
+        <div class="q-block" id="mq41">
+          <div class="q-num">Q41</div>
+          <div class="q-text">"The stars are diamonds in the sky." — What technique?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,41,'Metaphor')">Metaphor</button>
+            <button class="choice-btn" onclick="mqCheck(this,41,'x')">Simile</button>
+            <button class="choice-btn" onclick="mqCheck(this,41,'x')">Onomatopoeia</button>
+            <button class="choice-btn" onclick="mqCheck(this,41,'x')">Pun</button>
+          </div>
+          <div class="feedback" id="mfb41">Stars ARE diamonds — direct comparison, no "like/as" = METAPHOR!</div>
+        </div>
+
+        <div class="q-block" id="mq42">
+          <div class="q-num">Q42</div>
+          <div class="q-text">"The door <strong>creaked</strong> and <strong>groaned</strong>." — What technique?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,42,'Onomatopoeia')">Onomatopoeia</button>
+            <button class="choice-btn" onclick="mqCheck(this,42,'x')">Hyperbole</button>
+            <button class="choice-btn" onclick="mqCheck(this,42,'x')">Simile</button>
+            <button class="choice-btn" onclick="mqCheck(this,42,'x')">Alliteration</button>
+          </div>
+          <div class="feedback" id="mfb42">"Creaked" and "groaned" SOUND like what they describe = ONOMATOPOEIA!</div>
+        </div>
+
+        <div class="q-block" id="mq43">
+          <div class="q-num">Q43</div>
+          <div class="q-text">TRUE or FALSE: "Peter Piper picked pickled peppers" is personification.</div>
+          <div class="choices">
+            <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="mqTF(this,43,false)">TRUE</button>
+            <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="mqTF(this,43,true)">FALSE</button>
+          </div>
+          <div class="feedback" id="mfb43">FALSE! Repeated P sounds = ALLITERATION, not personification!</div>
+        </div>
+
+        <div class="q-block" id="mq44">
+          <div class="q-num">Q44</div>
+          <div class="q-text">"I'm so thirsty I could drink an ocean!" — This is ___.</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,44,'Hyperbole')">Hyperbole</button>
+            <button class="choice-btn" onclick="mqCheck(this,44,'x')">Personification</button>
+            <button class="choice-btn" onclick="mqCheck(this,44,'x')">Pun</button>
+            <button class="choice-btn" onclick="mqCheck(this,44,'x')">Simile</button>
+          </div>
+          <div class="feedback" id="mfb44">Drinking an ocean? Wild exaggeration = HYPERBOLE!</div>
+        </div>
+
+        <div class="q-block" id="mq45">
+          <div class="q-num">Q45</div>
+          <div class="q-text">"She sings <strong>like</strong> an angel." — This is a ___.</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,45,'Simile')">Simile</button>
+            <button class="choice-btn" onclick="mqCheck(this,45,'x')">Metaphor</button>
+            <button class="choice-btn" onclick="mqCheck(this,45,'x')">Personification</button>
+          </div>
+          <div class="feedback" id="mfb45">"Like an angel" uses the word "like" → SIMILE!</div>
+        </div>
+
+        <div class="q-block" id="mq46">
+          <div class="q-num">Q46</div>
+          <div class="q-text">"The angry waves <strong>attacked</strong> the shore." — What technique?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,46,'Personification')">Personification</button>
+            <button class="choice-btn" onclick="mqCheck(this,46,'x')">Hyperbole</button>
+            <button class="choice-btn" onclick="mqCheck(this,46,'x')">Alliteration</button>
+            <button class="choice-btn" onclick="mqCheck(this,46,'x')">Pun</button>
+          </div>
+          <div class="feedback" id="mfb46">Waves can't be "angry" or "attack" — those are human actions = PERSONIFICATION!</div>
+        </div>
+
+        <div class="q-block" id="mq47">
+          <div class="q-num">Q47</div>
+          <div class="q-text">TRUE or FALSE: "I have a ton of homework" is a literal statement.</div>
+          <div class="choices">
+            <button class="tf-btn" style="background:var(--green-light);color:var(--green);" onclick="mqTF(this,47,false)">TRUE</button>
+            <button class="tf-btn" style="background:var(--coral-light);color:var(--coral);" onclick="mqTF(this,47,true)">FALSE</button>
+          </div>
+          <div class="feedback" id="mfb47">FALSE! "A ton" is a hyperbole — an exaggeration to show how much homework there is!</div>
+        </div>
+
+        <div class="q-block" id="mq48">
+          <div class="q-num">Q48</div>
+          <div class="q-text">"I used to be a banker, but I lost interest." — What technique is this?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,48,'Pun')">Pun</button>
+            <button class="choice-btn" onclick="mqCheck(this,48,'x')">Metaphor</button>
+            <button class="choice-btn" onclick="mqCheck(this,48,'x')">Simile</button>
+            <button class="choice-btn" onclick="mqCheck(this,48,'x')">Hyperbole</button>
+          </div>
+          <div class="feedback" id="mfb48">"Lost interest" = double meaning (lost interest in the job + bank interest)! = PUN!</div>
+        </div>
+
+        <div class="q-block" id="mq49">
+          <div class="q-num">Q49 — DRAG TO MATCH!</div>
+          <div class="q-text">Match the example to the figurative technique:</div>
+          <div class="match-container" id="mq49-match">
+            <div>
+              <h4>Examples</h4>
+              <div class="drag-item" draggable="true" data-val="simile" ondragstart="dragStart(event)">"He is as cold as ice."</div>
+              <div class="drag-item" draggable="true" data-val="personification" ondragstart="dragStart(event)">"The trees danced joyfully."</div>
+              <div class="drag-item" draggable="true" data-val="hyperbole" ondragstart="dragStart(event)">"I've told you a billion times!"</div>
+              <div class="drag-item" draggable="true" data-val="alliteration" ondragstart="dragStart(event)">"Frosty fields full of flowers."</div>
+            </div>
+            <div>
+              <h4>Technique</h4>
+              <div class="drop-zone" data-answer="simile" ondragover="dragOver(event)" ondrop="dropIt(event,this,'mq49fb')" ondragleave="dragLeave(event)"><span class="drop-label">Simile</span></div>
+              <div class="drop-zone" data-answer="personification" ondragover="dragOver(event)" ondrop="dropIt(event,this,'mq49fb')" ondragleave="dragLeave(event)"><span class="drop-label">Personification</span></div>
+              <div class="drop-zone" data-answer="hyperbole" ondragover="dragOver(event)" ondrop="dropIt(event,this,'mq49fb')" ondragleave="dragLeave(event)"><span class="drop-label">Hyperbole</span></div>
+              <div class="drop-zone" data-answer="alliteration" ondragover="dragOver(event)" ondrop="dropIt(event,this,'mq49fb')" ondragleave="dragLeave(event)"><span class="drop-label">Alliteration</span></div>
+            </div>
+          </div>
+          <div class="feedback" id="mq49fb"></div>
+        </div>
+
+        <div class="q-block" id="mq50">
+          <div class="q-num">Q50 — FINAL BOSS 👾🔥</div>
+          <div class="q-text">Read this sentence: <em>"The <strong>sizzling</strong> pan <strong>sang</strong> a fiery song, hot <strong>as</strong> the sun itself, while every <strong>clattering</strong> spoon seemed to <strong>dance</strong> with a million years of joy."</em><br><br>How many figurative techniques can you identify?</div>
+          <div class="choices">
+            <button class="choice-btn" onclick="mqCheck(this,50,'5')">5 — onomatopoeia, personification, simile, onomatopoeia again, personification again</button>
+            <button class="choice-btn" onclick="mqCheck(this,50,'x')">2 — simile and metaphor only</button>
+            <button class="choice-btn" onclick="mqCheck(this,50,'x')">1 — only hyperbole</button>
+          </div>
+          <div class="feedback" id="mfb50">BOSS-LEVEL ANSWER: "sizzling" (onomatopoeia) · "sang" (personification) · "hot as the sun" (simile) · "clattering" (onomatopoeia) · "dance" (personification) · "million years of joy" (hyperbole) — SIX techniques! Incredible sentence!</div>
+        </div>
+
+      </div>
+
+      <button class="submit-btn" onclick="submitMonster()">🏆 See My Final Score!</button>
+
+      <div class="score-display" id="mq-result">
+        <div class="score-num" id="mq-final-score">0/50</div>
+        <div class="score-msg" id="mq-msg">Loading...</div>
+        <div style="margin-top:1rem;font-size:2rem;" id="mq-stars"></div>
+        <div id="mq-breakdown" style="margin-top:1rem;font-size:0.9rem;color:#4C1D95;font-weight:700;line-height:2;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="background:linear-gradient(135deg,#7C3AED,#EC4899);padding:2.5rem;text-align:center;">
+  <div style="font-family:'Fredoka One',cursive;font-size:2rem;color:white;">You're a STAR, Adiaha! ⭐</div>
+  <div style="color:rgba(255,255,255,0.85);margin-top:0.5rem;font-weight:600;">Keep studying, keep shining! 🌟</div>
+</div>
+
+<script>
+// ---- MINI QUIZ: MULTIPLE CHOICE ----
+function mcCheck(btn, correct, feedbackId) {
+  const parent = btn.closest('.q-block');
+  const buttons = parent.querySelectorAll('.choice-btn');
+  buttons.forEach(b => b.disabled = true);
+  const fb = document.getElementById(feedbackId);
+  if (correct !== 'wrong' && correct !== 'x') {
+    btn.classList.add('correct');
+    fb.className = 'feedback show ok';
+    fb.innerHTML = '🎉 Correct! ' + fb.innerHTML;
+  } else {
+    btn.classList.add('wrong');
+    fb.className = 'feedback show no';
+    fb.innerHTML = '❌ Not quite! ' + fb.innerHTML;
+    buttons.forEach(b => {
+      const oc = b.getAttribute('onclick') || '';
+      if (!b.classList.contains('wrong') && !oc.includes(",'x'") && !oc.includes(",'wrong'")) {
+        b.classList.add('reveal');
+      }
+    });
+  }
+}
+
+// ---- MINI QUIZ: TRUE/FALSE ----
+function tfCheck(btn, isCorrect, feedbackId) {
+  const parent = btn.closest('.q-block');
+  parent.querySelectorAll('.tf-btn').forEach(b => b.disabled = true);
+  const fb = document.getElementById(feedbackId);
+  if (isCorrect) {
+    btn.style.border = '3px solid #059669';
+    fb.className = 'feedback show ok';
+    fb.innerHTML = '🎉 Correct! ' + fb.innerHTML;
+  } else {
+    btn.style.border = '3px solid #EF4444';
+    fb.className = 'feedback show no';
+    fb.innerHTML = '❌ Not quite! ' + fb.innerHTML;
+  }
+}
+
+// ---- DRAG & DROP (mini quizzes) ----
+let draggedVal = null, draggedEl = null;
+function dragStart(e) {
+  draggedVal = e.target.dataset.val;
+  draggedEl = e.target;
+  e.target.classList.add('dragging');
+}
+function dragOver(e) { e.preventDefault(); e.currentTarget.classList.add('over'); }
+function dragLeave(e) { e.currentTarget.classList.remove('over'); }
+function dropIt(e, zone, feedbackId) {
+  e.preventDefault();
+  zone.classList.remove('over');
+  if (!draggedEl) return;
+  const answer = zone.dataset.answer;
+  zone.classList.add('filled');
+  if (draggedVal === answer) {
+    zone.innerHTML = draggedEl.textContent || draggedEl.innerHTML;
+    zone.style.fontWeight = '700';
+    zone.classList.add('match-correct');
+    draggedEl.style.opacity = '0.4';
+    draggedEl.draggable = false;
+  } else {
+    zone.classList.add('match-wrong');
+    zone.innerHTML = (draggedEl.textContent||draggedEl.innerHTML) + ' ✗';
+    setTimeout(() => {
+      zone.classList.remove('match-wrong','filled');
+      const label = zone.dataset.answer.charAt(0).toUpperCase() + zone.dataset.answer.slice(1);
+      zone.innerHTML = '<span class="drop-label">'+label+'</span>';
+    }, 900);
+  }
+  const container = zone.closest('.match-container');
+  const allZones = container.querySelectorAll('.drop-zone');
+  const matched = container.querySelectorAll('.drop-zone.match-correct').length;
+  if (matched === allZones.length) {
+    const fb = document.getElementById(feedbackId);
+    if (fb) { fb.className = 'feedback show ok'; fb.textContent = '🎉 Perfect! All matched!'; }
+  }
+  draggedEl.classList.remove('dragging');
+  draggedEl = null;
+}
+
+// ---- MONSTER QUIZ ----
+const MQ_TOTAL = 50;
+const mqCorrect = {
+  1:'They\'re', 2:'her', 3:true, 4:'know / there', 5:'It\'s raining outside.',
+  6:false, 7:'here / near', 8:'your', 9:true, 10:'hear / where',
+  11:'flies', 12:false, 13:'has', 14:'were', 15:false,
+  16:'is', 17:'was', 18:false, 19:'are', 20:'is',
+  21:'1', 22:'Conjunction', 23:true, 24:'Preposition', 25:'her',
+  26:false, 27:'Adverb', 28:'She ate a mango.', 29:true, 30:'drag',
+  31:'It was raining; we stayed inside.', 32:true, 33:'My teacher, Ms. Brown, is very kind.',
+  34:'!', 35:true, 36:'I went to the, store.', 37:false,
+  38:'I like maths, English, and science.', 39:'To join two complete related sentences.',
+  40:true,
+  41:'Metaphor', 42:'Onomatopoeia', 43:false, 44:'Hyperbole', 45:'Simile',
+  46:'Personification', 47:false, 48:'Pun', 49:'drag', 50:'5'
+};
+
+let mqDone = {};
+
+function updateProgress() {
+  const done = Object.keys(mqDone).length;
+  const pct = Math.round(done / MQ_TOTAL * 100);
+  document.getElementById('mq-progress').style.width = pct + '%';
+  document.getElementById('mq-score-line').textContent = done + ' of ' + MQ_TOTAL + ' answered';
+}
+
+function mqCheck(btn, qNum, val) {
+  const parent = btn.closest('.q-block');
+  const buttons = parent.querySelectorAll('.choice-btn');
+  buttons.forEach(b => b.disabled = true);
+  const fb = document.getElementById('mfb' + qNum);
+  const isCorrect = (mqCorrect[qNum] === val);
+  mqDone[qNum] = isCorrect;
+  if (isCorrect) {
+    btn.classList.add('correct');
+    if (fb) { fb.className = 'feedback show ok'; fb.innerHTML = '🎉 ' + fb.innerHTML; }
+  } else {
+    btn.classList.add('wrong');
+    if (fb) { fb.className = 'feedback show no'; fb.innerHTML = '❌ ' + fb.innerHTML; }
+    buttons.forEach(b => {
+      const oc = b.getAttribute('onclick') || '';
+      if (!b.classList.contains('wrong') && !oc.includes(",'x'")) b.classList.add('reveal');
+    });
+  }
+  updateProgress();
+}
+
+function mqTF(btn, qNum, val) {
+  const parent = btn.closest('.q-block');
+  parent.querySelectorAll('.tf-btn').forEach(b => b.disabled = true);
+  const fb = document.getElementById('mfb' + qNum);
+  const isCorrect = (mqCorrect[qNum] === val);
+  mqDone[qNum] = isCorrect;
+  if (isCorrect) {
+    btn.style.border = '3px solid #059669';
+    if (fb) { fb.className = 'feedback show ok'; fb.innerHTML = '🎉 ' + fb.innerHTML; }
+  } else {
+    btn.style.border = '3px solid #EF4444';
+    if (fb) { fb.className = 'feedback show no'; fb.innerHTML = '❌ ' + fb.innerHTML; }
+  }
+  updateProgress();
+}
+
+function submitMonster() {
+  let score = 0;
+  for (let k in mqDone) { if (mqDone[k]) score++; }
+
+  const rounds = [
+    { label: '🎵 Homophones', qs: [1,2,3,4,5,6,7,8,9,10] },
+    { label: '✅ Subject-Verb', qs: [11,12,13,14,15,16,17,18,19,20] },
+    { label: '🏷️ Parts of Speech', qs: [21,22,23,24,25,26,27,28,29,30] },
+    { label: '❗ Punctuation', qs: [31,32,33,34,35,36,37,38,39,40] },
+    { label: '🌈 Figurative Language', qs: [41,42,43,44,45,46,47,48,49,50] }
+  ];
+
+  let breakdown = '';
+  rounds.forEach(r => {
+    let rs = 0;
+    r.qs.forEach(q => { if (mqDone[q]) rs++; });
+    const bar = '⭐'.repeat(rs) + '·'.repeat(10 - rs);
+    breakdown += r.label + ': ' + rs + '/10 &nbsp;' + bar + '<br>';
+  });
+
+  document.getElementById('mq-final-score').textContent = score + '/50';
+
+  const msgs = [
+    [0,15,"Keep at it! Review the study guide section by section and retake. You've got this! 💪"],
+    [16,25,"Good start! You've got a solid base — focus on your weaker rounds! 📚"],
+    [26,35,"Getting there! You know more than half — target the tricky spots! 🎯"],
+    [36,44,"Excellent work! You're clearly a strong student. A little more polish and you'll ace this! 🌟"],
+    [45,49,"OUTSTANDING! Near-perfect! Adiaha, you are absolutely brilliant! 👑🏆"],
+    [50,50,"🎉 PERFECT 50/50!! 🎉 ADIAHA IS A GRAMMAR QUEEN!! The teacher should be scared!! 👑👑👑"]
+  ];
+  let msg = msgs[0][2];
+  for (let m of msgs) { if (score >= m[0] && score <= m[1]) { msg = m[2]; break; } }
+  document.getElementById('mq-msg').textContent = msg;
+
+  const stars = score >= 45 ? '⭐⭐⭐⭐⭐' : score >= 36 ? '⭐⭐⭐⭐' : score >= 26 ? '⭐⭐⭐' : score >= 16 ? '⭐⭐' : '⭐';
+  document.getElementById('mq-stars').textContent = stars;
+  document.getElementById('mq-breakdown').innerHTML = '<strong style="display:block;margin-bottom:0.5rem;">Your Round Scores:</strong>' + breakdown;
+
+  const result = document.getElementById('mq-result');
+  result.className = 'score-display show celebrate';
+  result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+</script>
+</body>
+</html>
